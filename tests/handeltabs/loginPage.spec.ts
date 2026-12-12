@@ -1,4 +1,4 @@
-import { test,Locator, Page } from "@playwright/test";
+import { test,Locator, Page , BrowserContext} from "@playwright/test";
 test.use({
     launchOptions: {slowMo: 800},
 });
@@ -11,6 +11,7 @@ class Dashboard {
     readonly loginBtn : Locator;
     readonly coatCard : Locator;
    readonly acceleratorLinlk : Locator;
+    context: any;
 
     constructor(page:Page){
        this.page=page;
@@ -34,11 +35,12 @@ class Dashboard {
     async newtabe():Promise<void>{
         
         const [newtab]= await Promise.all([
-            this.page.waitForEvent(""),this.acceleratorLinlk.click()
+            this.context.waitForEvent("page"),this.acceleratorLinlk.click()
         ])
+        
     }
 
-
+   
     async coat():Promise<void>{
         await this.coatCard.click();
     }

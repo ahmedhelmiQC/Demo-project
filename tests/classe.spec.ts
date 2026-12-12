@@ -29,7 +29,8 @@ class ToDoPage {
 
 test("adds todo Items",async ({page})=>{
     const too = new ToDoPage(page);
-    await page.goto(ToDoPage.URL);
+    //await page.goto(ToDoPage.URL);
+    await too.open();
     await too.toDoItems("Automation Course")
 
     await expect(too.todoitems).toHaveCount(1);
